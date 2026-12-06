@@ -1,0 +1,18 @@
+{
+    "versao":  "18.3.1",
+    "windows":  {
+                    "url":  "https://github.com/canvasinfinito/canvasinfinito.github.io/releases/download/v18.3.1/CanvasInfinito-18.3.1-Windows-x64-Portable.zip",
+                    "tamanho":  "44,7 MB",
+                    "bytes":  46853512
+                },
+    "msix":  {
+                 "url":  "https://github.com/canvasinfinito/canvasinfinito.github.io/releases/download/v18.3.1/CanvasInfinito-18.3.1-Setup.msix",
+                 "tamanho":  "46,1 MB",
+                 "bytes":  48360798
+             },
+    "android":  {
+                    "url":  "https://github.com/canvasinfinito/canvasinfinito.github.io/releases/download/v18.3.1/CanvasInfinito-18.3.1-android.apk",
+                    "tamanho":  "74,3 MB",
+                    "bytes":  77959856
+                }
+}
