@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vitrine Pública — Canvas Infinito</title>
+  <style>
+    :root { --bg: #F6F4EF; --card: #FFFFFF; --ink: #1E1D1B; --muted: #5F5C56; --line: #DDD8CE; --accent: #2E6B5E; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #121210; --card: #1B1B18; --ink: #F2EFE9; --muted: #A8A39A; --line: #2F2E2A; --accent: #52A895; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--ink); padding: 20px; }
+    .box { max-width: 820px; margin: 0 auto; }
+    .topo { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 16px; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 600; color: var(--accent); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; margin-bottom: 12px; }
+    .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+    .item { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+    button { min-height: 44px; width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent); color: #fff; font: inherit; font-weight: 600; cursor: pointer; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <section class="topo">
+      <span class="tag">Vitrine Pública · Canvas Infinito</span>
+      <h1 id="titulo">Catálogo</h1>
+      <p id="valor"></p>
+    </section>
+    <section class="grade" id="grade"></section>
+  </main>
+  <script>
+    const q = new URLSearchParams(location.search).get('d');
+    let dados = { t: 'Vitrine Pública', r: 'Item principal', v: '', w: '' };
+    if (q) { try { const b = Uint8Array.from(atob(q.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)); dados = Object.assign(dados, JSON.parse(new TextDecoder().decode(b))); } catch (_) {} }
+    document.getElementById('titulo').textContent = dados.t || 'Vitrine Pública';
+    document.getElementById('valor').textContent = dados.v || '';
+    const linhas = (dados.r || 'Catálogo disponível sob consulta').split(/\r?\n/).filter(Boolean);
+    const grade = document.getElementById('grade');
+    for (const linha of linhas) {
+      const card = document.createElement('article');
+      card.className = 'item';
+      const p = document.createElement('p');
+      p.textContent = linha;
+      card.appendChild(p);
+      if (dados.w) {
+        const bt = document.createElement('button');
+        bt.textContent = 'Pedir pelo WhatsApp';
+        bt.onclick = () => window.open('https://wa.me/' + dados.w + '?text=' + encodeURIComponent('Tenho interesse em: ' + linha), '_blank');
+        card.appendChild(bt);
+      }
+      grade.appendChild(card);
+    }
+  </script>
+</body>
+</html>

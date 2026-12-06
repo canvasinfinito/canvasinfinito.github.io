@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aprovar Proposta — Canvas Infinito</title>
+  <style>
+    :root { --bg: #F6F4EF; --card: #FFFFFF; --ink: #1E1D1B; --muted: #5F5C56; --line: #DDD8CE; --accent: #2E6B5E; --ok: #216E4E; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #121210; --card: #1B1B18; --ink: #F2EFE9; --muted: #A8A39A; --line: #2F2E2A; --accent: #52A895; --ok: #4BCE97; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; padding: 20px; }
+    .box { max-width: 680px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 600; color: var(--accent); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; margin-bottom: 12px; }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    .muted { color: var(--muted); font-size: 14px; }
+    .valor { font-size: 22px; font-weight: 700; margin: 16px 0; color: var(--accent); }
+    .resumo { white-space: pre-wrap; padding: 16px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); margin: 16px 0; }
+    label { display: block; font-size: 14px; font-weight: 600; margin: 14px 0 6px; }
+    input, textarea { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; }
+    .acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    button { min-height: 44px; padding: 10px 18px; border-radius: 10px; border: 1px solid var(--line); font: inherit; font-weight: 600; cursor: pointer; background: var(--bg); color: var(--ink); }
+    button.primario { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .recibo { display: none; margin-top: 20px; padding: 16px; border-radius: 12px; border: 1px solid var(--ok); background: var(--bg); }
+    code { word-break: break-all; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <span class="tag">Portal de Aprovação · Canvas Infinito</span>
+    <h1 id="titulo">Proposta comercial</h1>
+    <p class="muted" id="cliente">Destinatário não informado</p>
+    <div class="valor" id="valor"></div>
+    <div class="resumo" id="resumo">Abra este endereço a partir do link enviado pelo emissor.</div>
+
+    <label for="aprovador">Seu nome completo</label>
+    <input id="aprovador" placeholder="Digite seu nome para constar no recibo">
+    <label for="obs">Observações ou pedido de ajuste (opcional)</label>
+    <textarea id="obs" rows="3" placeholder="Escreva aqui se desejar algum detalhe adicional"></textarea>
+
+    <div class="acoes">
+      <button class="primario" id="btAprovar" type="button">Aprovar agora</button>
+      <button id="btAjuste" type="button">Pedir ajuste</button>
+    </div>
+
+    <section class="recibo" id="recibo">
+      <strong id="reciboTitulo">Aprovação registrada</strong>
+      <p class="muted" id="reciboTexto"></p>
+      <p>Recibo verificável (SHA-256): <code id="hash"></code></p>
+      <div class="acoes">
+        <button id="btCopiar" type="button">Copiar comprovante</button>
+        <button id="btWhats" type="button" style="display:none">Enviar no WhatsApp</button>
+      </div>
+    </section>
+  </main>
+  <script>
+    const q = new URLSearchParams(location.search).get('d');
+    let dados = { t: 'Proposta comercial', c: '', r: '', v: '', w: '', s: '' };
+    if (q) {
+      try {
+        const b64 = q.replace(/-/g, '+').replace(/_/g, '/');
+        const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+        dados = Object.assign(dados, JSON.parse(new TextDecoder().decode(bytes)));
+      } catch (_) {}
+    }
+    document.getElementById('titulo').textContent = dados.t || 'Proposta comercial';
+    document.getElementById('cliente').textContent = dados.c ? 'Para: ' + dados.c : 'Portal público sem login';
+    document.getElementById('valor').textContent = dados.v || '';
+    if (dados.r) document.getElementById('resumo').textContent = dados.r;
+
+    async function selar(decisao) {
+      const nome = document.getElementById('aprovador').value.trim() || 'Cliente';
+      const obs = document.getElementById('obs').value.trim();
+      const quando = new Date().toISOString();
+      const carga = `${dados.t}|${dados.s}|${decisao}|${nome}|${obs}|${quando}`;
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(carga));
+      const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      const resumo = `${decisao}: ${dados.t}\nPor: ${nome}\nEm: ${new Date().toLocaleString('pt-BR')}${obs ? '\nObs: ' + obs : ''}\nSHA-256: ${hex}`;
+      document.getElementById('reciboTitulo').textContent = decisao + ' com selo digital';
+      document.getElementById('reciboTexto').textContent = resumo;
+      document.getElementById('hash').textContent = hex;
+      document.getElementById('recibo').style.display = 'block';
+      document.getElementById('btCopiar').onclick = () => navigator.clipboard.writeText(resumo);
+      if (dados.w) {
+        const w = document.getElementById('btWhats');
+        w.style.display = 'inline-block';
+        w.onclick = () => window.open('https://wa.me/' + dados.w + '?text=' + encodeURIComponent(resumo), '_blank');
+      }
+    }
+    document.getElementById('btAprovar').onclick = () => selar('APROVADO');
+    document.getElementById('btAjuste').onclick = () => selar('AJUSTE SOLICITADO');
+  </script>
+</body>
+</html>
