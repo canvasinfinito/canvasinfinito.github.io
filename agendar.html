@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendar Horário — Canvas Infinito</title>
+  <style>
+    :root { --bg: #F6F4EF; --card: #FFFFFF; --ink: #1E1D1B; --muted: #5F5C56; --line: #DDD8CE; --accent: #2E6B5E; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #121210; --card: #1B1B18; --ink: #F2EFE9; --muted: #A8A39A; --line: #2F2E2A; --accent: #52A895; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--ink); padding: 20px; }
+    .box { max-width: 640px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 600; color: var(--accent); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; margin-bottom: 12px; }
+    label { display: block; font-size: 14px; font-weight: 600; margin: 14px 0 6px; }
+    input, select { width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; }
+    button { min-height: 44px; padding: 10px 18px; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent); color: #fff; font: inherit; font-weight: 600; cursor: pointer; margin-top: 16px; }
+    .ok { display: none; margin-top: 18px; padding: 16px; border-radius: 12px; background: var(--bg); border: 1px solid var(--accent); }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <span class="tag">Agendamento sem Login · Canvas Infinito</span>
+    <h1 id="titulo">Agendar conversa</h1>
+    <p id="resumo"></p>
+    <label for="nome">Seu nome</label>
+    <input id="nome" placeholder="Como devemos te chamar?">
+    <label for="data">Data desejada</label>
+    <input id="data" type="date">
+    <label for="hora">Horário</label>
+    <select id="hora">
+      <option>09:00</option><option>10:00</option><option>11:00</option>
+      <option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option>
+    </select>
+    <button id="btConfirmar" type="button">Confirmar horário e baixar convite (.ics)</button>
+    <section class="ok" id="ok"></section>
+  </main>
+  <script>
+    const q = new URLSearchParams(location.search).get('d');
+    let dados = { t: 'Agendar conversa', r: 'Escolha o melhor dia e horário.', w: '' };
+    if (q) { try { const b = Uint8Array.from(atob(q.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)); dados = Object.assign(dados, JSON.parse(new TextDecoder().decode(b))); } catch (_) {} }
+    document.getElementById('titulo').textContent = dados.t || 'Agendar conversa';
+    document.getElementById('resumo').textContent = dados.r || '';
+    document.getElementById('data').valueAsDate = new Date();
+    document.getElementById('btConfirmar').onclick = () => {
+      const nome = document.getElementById('nome').value.trim() || 'Visitante';
+      const dia = document.getElementById('data').value.replace(/-/g, '');
+      const hora = document.getElementById('hora').value.replace(':', '') + '00';
+      const ics = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nSUMMARY:${dados.t} - ${nome}\r\nDTSTART:${dia}T${hora}\r\nEND:VEVENT\r\nEND:VCALENDAR`;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+      a.download = 'agendamento-canvas-infinito.ics';
+      a.click();
+      const ok = document.getElementById('ok');
+      ok.style.display = 'block';
+      ok.textContent = `Horário reservado por ${nome} para ${document.getElementById('data').value} às ${document.getElementById('hora').value}.`;
+      if (dados.w) window.open('https://wa.me/' + dados.w + '?text=' + encodeURIComponent(ok.textContent), '_blank');
+    };
+  </script>
+</body>
+</html>
