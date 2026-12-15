@@ -1,0 +1,14 @@
+# Canvas Infinito — o que os buscadores podem ler (E1.5, 12/12).
+# As páginas de link (aprovar, agendar, enviar, v/) e as do time são de quem
+# recebeu o endereço: não entram em busca. O app em si é fechado por convite.
+User-agent: *
+Allow: /
+Disallow: /aprovar
+Disallow: /aprovar.html
+Disallow: /agendar.html
+Disallow: /enviar.html
+Disallow: /v/
+Disallow: /time/
+Disallow: /avisos/
+
+Sitemap: https://canvasinfinito.github.io/sitemap.xml
