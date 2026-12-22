@@ -1,0 +1,18 @@
+{
+    "versao":  "22.7.1",
+    "windows":  {
+                    "url":  "https://github.com/canvasinfinito/canvasinfinito.github.io/releases/download/v22.7.1/CanvasInfinito-22.7.1-Windows-x64-Portable.zip",
+                    "tamanho":  "45,4 MB",
+                    "bytes":  47578014
+                },
+    "msix":  {
+                 "url":  "https://github.com/canvasinfinito/canvasinfinito.github.io/releases/download/v22.7.1/CanvasInfinito-22.7.1-Setup.msix",
+                 "tamanho":  "46,8 MB",
+                 "bytes":  49099371
+             },
+    "android":  {
+                    "url":  "https://github.com/canvasinfinito/canvasinfinito.github.io/releases/download/v22.7.1/CanvasInfinito-22.7.1-android.apk",
+                    "tamanho":  "75,7 MB",
+                    "bytes":  79415532
+                }
+}
