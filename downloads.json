@@ -1,0 +1,35 @@
+{
+    "versao":  "22.8.0",
+    "windows":  {
+                    "url":  "https://github.com/canvasinfinito/canvasinfinito.github.io/releases/download/v22.8.0/CanvasInfinito-22.8.0-Windows-x64-Portable.zip",
+                    "tamanho":  "51,3 MB",
+                    "bytes":  53773840,
+                    "sha256":  "0036fb064e142941e3f878cabdf1754fa7f3b29940e1874a9719e2ae0924b293"
+                },
+    "msix":  {
+                 "url":  "https://github.com/canvasinfinito/canvasinfinito.github.io/releases/download/v22.8.0/CanvasInfinito-22.8.0-Setup.msix",
+                 "tamanho":  "52,9 MB",
+                 "bytes":  55479352,
+                 "sha256":  "0d9ccbef980dc298b48493c056e083e28d12b4852b3973f85e8202a2257347b7"
+             },
+    "android":  {
+                    "url":  "https://github.com/canvasinfinito/canvasinfinito.github.io/releases/download/v22.8.0/CanvasInfinito-22.8.0-android.apk",
+                    "tamanho":  "82,4 MB",
+                    "bytes":  86447771,
+                    "sha256":  "233feedb6e36ef6db6c167fe2bb5f5d50aac56406ee23bc7e8d60fde282aa284"
+                },
+    "completo":  {
+                     "windows":  {
+                                     "url":  "https://github.com/canvasinfinito/canvasinfinito.github.io/releases/download/v22.8.0/CanvasInfinito-22.8.0-Windows-x64-Completo.zip",
+                                     "tamanho":  "1,3 GB",
+                                     "bytes":  1357098664,
+                                     "sha256":  "3cc3c136faf1ffc9029eae106c1000691dd0d28e7abac970014d410aee8da7ac"
+                                 },
+                     "android":  {
+                                     "url":  "https://github.com/canvasinfinito/canvasinfinito.github.io/releases/download/v22.8.0/CanvasInfinito-22.8.0-android-Completo.apk",
+                                     "tamanho":  "1,3 GB",
+                                     "bytes":  1389765040,
+                                     "sha256":  "e3a91f979b4a658d5a7fce361d6efa4a96608d6ed99d1aa2eb2d341b8044c5c6"
+                                 }
+                 }
+}
