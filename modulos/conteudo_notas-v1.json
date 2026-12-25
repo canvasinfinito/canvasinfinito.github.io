@@ -1,0 +1,22 @@
+{
+ "itens": [
+  {
+   "id": "briefing",
+   "nome": "Briefing do cliente",
+   "descricao": "O que perguntar antes de começar um trabalho",
+   "texto": "# Briefing do cliente\n\n**Cliente:** \n**Data:** \n\n## O que a pessoa quer\n- Objetivo: \n- Para quem é: \n- O que já tentou: \n\n## O trabalho\n- O que entregar: \n- Referências: \n- O que não pode ter: \n\n## Combinado\n- Prazo: \n- Valor: \n- Quem aprova: \n"
+  },
+  {
+   "id": "roteiro_de_video",
+   "nome": "Roteiro de vídeo curto",
+   "descricao": "Abertura, meio e chamada, em até um minuto",
+   "texto": "# Roteiro de vídeo curto\n\n**Assunto:** \n**Para quem:** \n\n## Abertura (3 segundos)\nA frase que faz parar: \n\n## Meio (até 40 segundos)\n- Ponto 1: \n- Ponto 2: \n- Prova: \n\n## Fim (10 segundos)\nO que a pessoa faz agora: \n\n## Gravação\n- [ ] Lugar com luz\n- [ ] Som testado\n- [ ] Legenda\n"
+  },
+  {
+   "id": "semana",
+   "nome": "Plano da semana",
+   "descricao": "Três prioridades e o que fica para depois",
+   "texto": "# Plano da semana\n\n**De:** \n**Até:** \n\n## As três prioridades\n1. \n2. \n3. \n\n## Cada dia\n- Segunda: \n- Terça: \n- Quarta: \n- Quinta: \n- Sexta: \n\n## Fica para depois\n- \n\n## Na sexta, o que aprendi\n- \n"
+  }
+ ]
+}
