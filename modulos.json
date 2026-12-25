@@ -1,1 +1,23 @@
-{"modulos": []}
+{
+ "modulos": [
+  {
+   "id": "conteudo_notas",
+   "versao": 1,
+   "pede": 1,
+   "novidade": "Três modelos novos de nota.",
+   "arquivos": [
+    {
+     "nome": "conteudo_notas-v1.json",
+     "bytes": 1243,
+     "sha256": "8664a91b1cfae9698b283f2e187758740894275480b69bb574eaa242a31a92a9",
+     "partes": [
+      [
+       "https://canvasinfinito.github.io/modulos/conteudo_notas-v1.json",
+       1243
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
