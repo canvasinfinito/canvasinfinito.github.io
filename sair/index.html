@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <!-- 22.10: só fala com o nosso servidor. Abrir a página não tira ninguém: robô
+       de e-mail abre links sozinho. Quem tira é o toque no botão. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://jezpnlmckokrshwamltg.supabase.co; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parar de receber</title>
+  <style>
+    :root {
+      --fundo: hsl(36, 30%, 95%);
+      --cartao: hsl(0, 0%, 100%);
+      --borda: hsl(34, 22%, 86%);
+      --tinta: hsl(28, 12%, 14%);
+      --tinta2: hsl(28, 8%, 40%);
+      --acento: hsl(18, 56%, 40%);
+      --verde: hsl(146, 48%, 30%);
+      --aviso: hsl(32, 74%, 34%);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--fundo);
+      color: var(--tinta);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      padding: 32px 18px 64px;
+    }
+    .container { max-width: 620px; margin: 0 auto; }
+    .cartao {
+      background: var(--cartao);
+      border: 1px solid var(--borda);
+      border-radius: 16px;
+      padding: 24px 20px;
+      margin-bottom: 16px;
+    }
+    .etiqueta {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid var(--borda);
+      margin-bottom: 12px;
+    }
+    .etiqueta-pendente { color: var(--aviso); }
+    .etiqueta-aprovado { color: var(--verde); }
+    h1 { margin: 0 0 6px; font-size: 1.5rem; line-height: 1.25; }
+    .oficina { margin: 0 0 16px; color: var(--tinta2); font-size: 0.95rem; }
+    button {
+      width: 100%;
+      min-height: 48px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 0;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--acento);
+      color: #fff;
+    }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="cartao">
+      <h1 id="titulo">Parar de receber</h1>
+      <p id="recado" role="status">Toque no botão e estas mensagens não chegam mais para você.</p>
+      <button type="button" id="sair">Não quero mais receber</button>
+    </section>
+  </main>
+  <script>
+    (function () {
+      'use strict';
+      var recado = document.getElementById('recado');
+      var botao = document.getElementById('sair');
+      var quem = window.location.hash.slice(1);
+      var doFormulario = {
+        entrou: ['Inscrição feita', 'Pronto. As mensagens começam a chegar. Para parar, é só tocar em sair, no fim de qualquer uma.'],
+        confira: ['Confira os dados', 'O e-mail ou o telefone não está certo. Volte e preencha de novo.']
+      }[quem];
+      if (doFormulario) {
+        document.title = doFormulario[0];
+        document.getElementById('titulo').textContent = doFormulario[0];
+        recado.textContent = doFormulario[1];
+        botao.hidden = true;
+        return;
+      }
+      if (!/^[A-Za-z0-9_%.=-]+\.[0-9a-f]{64}$/.test(quem)) {
+        botao.hidden = true;
+        recado.textContent = 'Este link está incompleto. Abra de novo pelo e-mail que você recebeu.';
+        return;
+      }
+      botao.addEventListener('click', async function () {
+        botao.disabled = true;
+        recado.textContent = 'Um instante…';
+        try {
+          var r = await fetch('https://jezpnlmckokrshwamltg.supabase.co/functions/v1/fluxos/sair', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ quem: quem })
+          });
+          if (!r.ok) throw new Error(String(r.status));
+          botao.hidden = true;
+          recado.textContent = 'Pronto. Você não recebe mais estas mensagens.';
+        } catch (_) {
+          botao.disabled = false;
+          recado.textContent = 'Não deu certo agora. Confira a internet e toque de novo.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
