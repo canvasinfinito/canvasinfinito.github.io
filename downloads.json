@@ -1,0 +1,35 @@
+{
+    "versao":  "22.22.0",
+    "windows":  {
+                    "url":  "https://github.com/canvasinfinito/canvasinfinito.github.io/releases/download/v22.22.0/CanvasInfinito-22.22.0-Windows-x64-Portable.zip",
+                    "tamanho":  "56,6 MB",
+                    "bytes":  59369664,
+                    "sha256":  "16f0d9de2e18752433fb56af9e43a4cf09abf36e4119d7be8621d5f059e137b4"
+                },
+    "msix":  {
+                 "url":  "https://github.com/canvasinfinito/canvasinfinito.github.io/releases/download/v22.22.0/CanvasInfinito-22.22.0-Setup.msix",
+                 "tamanho":  "58,4 MB",
+                 "bytes":  61253449,
+                 "sha256":  "eca00c83ba4f6501834daae881b75988828a5041daf81e5a1279d5ae3b3d3a55"
+             },
+    "android":  {
+                    "url":  "https://github.com/canvasinfinito/canvasinfinito.github.io/releases/download/v22.22.0/CanvasInfinito-22.22.0-android.apk",
+                    "tamanho":  "92,1 MB",
+                    "bytes":  96595082,
+                    "sha256":  "bde6113929191d8473a085dc8e72508ade2546aa9013b39fc4bad858246f2c1a"
+                },
+    "completo":  {
+                     "windows":  {
+                                     "url":  "https://github.com/canvasinfinito/canvasinfinito.github.io/releases/download/v22.22.0/CanvasInfinito-22.22.0-Windows-x64-Completo.zip",
+                                     "tamanho":  "1,3 GB",
+                                     "bytes":  1362694488,
+                                     "sha256":  "a28d25f8fae8a5742324d093cd8f1365e965b8d2043866b04e17da430558bcff"
+                                 },
+                     "android":  {
+                                     "url":  "https://github.com/canvasinfinito/canvasinfinito.github.io/releases/download/v22.22.0/CanvasInfinito-22.22.0-android-Completo.apk",
+                                     "tamanho":  "1,3 GB",
+                                     "bytes":  1399911519,
+                                     "sha256":  "b9a5d6ff500c02e771cdef1c3df5d5dde0df52a8a046568d10c3eea94bf6204a"
+                                 }
+                 }
+}
